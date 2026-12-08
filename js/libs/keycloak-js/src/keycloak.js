@@ -790,9 +790,7 @@ function Keycloak (config) {
 
             setToken(accessToken, refreshToken, idToken, timeLocal);
 
-            if (useNonce && ((kc.tokenParsed && kc.tokenParsed.nonce != oauth.storedNonce) ||
-                (kc.refreshTokenParsed && kc.refreshTokenParsed.nonce != oauth.storedNonce) ||
-                (kc.idTokenParsed && kc.idTokenParsed.nonce != oauth.storedNonce))) {
+            if (useNonce && (kc.idTokenParsed && kc.idTokenParsed.nonce != oauth.storedNonce)) {
 
                 logInfo('[KEYCLOAK] Invalid nonce, clearing token');
                 kc.clearToken();
@@ -1086,7 +1084,7 @@ function Keycloak (config) {
         var supportedParams;
         switch (kc.flow) {
             case 'standard':
-                supportedParams = ['code', 'state', 'session_state', 'kc_action_status'];
+                supportedParams = ['code', 'state', 'session_state', 'kc_action_status', 'iss'];
                 break;
             case 'implicit':
                 supportedParams = ['access_token', 'token_type', 'id_token', 'state', 'session_state', 'expires_in', 'kc_action_status'];

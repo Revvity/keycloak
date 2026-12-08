@@ -68,7 +68,11 @@ export async function initAdminClient() {
       : "security-admin-console-v2",
   });
 
-  await keycloak.init({ onLoad: "check-sso", pkceMethod: "S256" });
+  await keycloak.init({
+    onLoad: "check-sso",
+    pkceMethod: "S256",
+    checkLoginIframe: false,
+  });
 
   const adminClient = new KeycloakAdminClient();
 
